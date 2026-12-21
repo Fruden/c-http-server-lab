@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A beginner-friendly C and Linux networking lab: build a tiny HTTP server and understand sockets, TCP, recv(), and send().">
+  <meta name="theme-color" content="#101827">
+  <title>C HTTP Server Lab — Learn sockets by building</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --panel:#111c2e; --text:#eef4ff; --muted:#aab8cc; --accent:#74d4b0; --line:#29384f; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(circle at 15% 0%,#18324a 0,transparent 35%),var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif; }
+    .wrap { width:min(960px,calc(100% - 36px)); margin:0 auto; }
+    header { padding:22px 0; display:flex; justify-content:space-between; align-items:center; gap:18px; border-bottom:1px solid var(--line); }
+    .brand { font-weight:750; letter-spacing:.02em; }
+    .tag { color:var(--accent); font-size:.8rem; border:1px solid #376b5d; border-radius:999px; padding:4px 10px; }
+    main { padding:76px 0 42px; }
+    h1 { max-width:800px; font-size:clamp(2.3rem,6vw,4.5rem); line-height:1.06; letter-spacing:-.045em; margin:0 0 22px; }
+    .lead { max-width:720px; color:var(--muted); font-size:1.15rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin:28px 0 46px; }
+    a.button { display:inline-block; text-decoration:none; color:#081510; background:var(--accent); padding:10px 16px; border-radius:9px; font-weight:700; }
+    a.textlink { color:var(--accent); align-self:center; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:28px 0 40px; }
+    .card { background:rgba(17,28,46,.88); border:1px solid var(--line); border-radius:14px; padding:20px; }
+    .card h2 { margin:0 0 7px; font-size:1.05rem; }
+    .card p { margin:0; color:var(--muted); font-size:.95rem; }
+    h2.section { font-size:1.55rem; margin:46px 0 14px; }
+    pre { overflow:auto; background:#07101d; border:1px solid var(--line); border-radius:12px; padding:18px; color:#d6e9ff; }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .langs { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+    .langs a { color:var(--accent); font-weight:700; }
+    .warning { border-left:3px solid #e6b86b; padding:10px 15px; background:#1e1b17; color:#e7d6b4; border-radius:0 8px 8px 0; }
+    footer { color:var(--muted); border-top:1px solid var(--line); padding:24px 0 38px; font-size:.9rem; }
+    @media(max-width:560px){ main{padding-top:48px} header{align-items:flex-start;flex-direction:column} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">C HTTP SERVER LAB</div>
+      <span class="tag">LINUX · C11 · EDUCATIONAL</span>
+    </header>
+    <main>
+      <h1>See what happens beneath <span style="color:var(--accent)">app.listen()</span>.</h1>
+      <p class="lead">Build a tiny HTTP server in C and follow the complete first connection: socket, bind, listen, accept, recv, send, close. No web framework required.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/__GITHUB_REPOSITORY__">View repository</a>
+        <a class="textlink" href="https://devlogz.com/topics/networking/http-server-c/">Read the original tutorial ↗</a>
+      </div>
+      <div class="grid">
+        <section class="card"><h2>Understand sockets</h2><p>Learn why a listening socket and an accepted client socket have different jobs.</p></section>
+        <section class="card"><h2>Follow HTTP bytes</h2><p>See why the blank line <code>\r\n\r\n</code> ends the headers and where the body begins.</p></section>
+        <section class="card"><h2>Run it locally</h2><p>Compile with GCC or Clang, then send a request using <code>curl</code>.</p></section>
+      </div>
+      <h2 class="section">Quick start</h2>
+      <pre><code>make
+./build/http-server
+
+# In a second terminal:
+curl --noproxy '*' --http1.1 -i http://127.0.0.1:8080/</code></pre>
+      <p class="warning"><strong>Learning project only:</strong> this example binds to localhost, accepts one client, and does not implement full HTTP parsing, request bodies, timeouts, or TLS. Do not expose it to the public internet.</p>
+      <h2 class="section">Choose your language</h2>
+      <div class="langs">
+        <section class="card"><h2>English</h2><p>Step-by-step guide to TCP, sockets, HTTP headers, partial writes, and limitations.</p><p><a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/docs/en/guide.md">Read the guide ↗</a></p></section>
+        <section class="card"><h2>O‘zbekcha</h2><p>Socket, TCP, HTTP header va body, `recv()` hamda `send()` jarayonlari sodda tilda.</p><p><a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/docs/uz/guide.md">Qo‘llanmani o‘qish ↗</a></p></section>
+        <section class="card"><h2>Русский</h2><p>Пошаговое объяснение TCP, сокетов, HTTP-заголовков, частичной отправки и ограничений.</p><p><a href="https://github.com/__GITHUB_REPOSITORY__/blob/main/docs/ru/guide.md">Открыть руководство ↗</a></p></section>
+      </div>
+      <h2 class="section">Repository contents</h2>
+      <p class="lead">C source code · Makefile · smoke test · three language guides · GitHub Actions CI · GitHub Pages workflow · MIT license.</p>
+    </main>
+    <footer>Made for learning and experimentation. Code and original documentation are distributed under the MIT License.</footer>
+  </div>
+</body>
+</html>

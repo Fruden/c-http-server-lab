@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this educational repository, please cite it as below."
+title: "C HTTP Server Lab: Learn Linux TCP Sockets and HTTP/1.1"
+version: 1.0.0
+year: 2026
+license: MIT
+type: software
